@@ -1,8 +1,8 @@
-# LeetCode Anki — Implementation Plan
+# AlgoDeck — Implementation Plan
 
 A spaced-repetition app for the iPhone that keeps your memory of NeetCode 150 solutions fresh, so that when you sit down to code a problem you know where to start.
 
-Status: **planning**. No app code written yet.
+Status: **M0 (scaffold) done.** Next: M1 (review loop).
 
 ---
 
@@ -168,7 +168,7 @@ leetcode-anki/
       └─ Settings.tsx
 ```
 
-### Stored state (`localStorage["lcanki:v1"]`)
+### Stored state (`localStorage["algodeck:v1"]`)
 
 ```ts
 {
