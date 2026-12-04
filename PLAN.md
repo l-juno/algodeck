@@ -2,7 +2,7 @@
 
 A spaced-repetition app for the iPhone that keeps your memory of NeetCode 150 solutions fresh, so that when you sit down to code a problem you know where to start.
 
-Status: **M0 (scaffold) done.** Next: M1 (review loop).
+Status: **M1 (review loop) done.** Next: M2 (library and editing) and M3 (remaining NeetCode problems).
 
 ---
 
@@ -198,8 +198,8 @@ leetcode-anki/
 
 | Phase | Deliverable | Done when |
 |---|---|---|
-| **M0: Scaffold** | Vite + React + TS + PWA plugin, app shell with tabs | `npm run dev` shows the shell on the iPhone over Wi-Fi |
-| **M1: Review loop** | Data model, ~10 seed problems (Arrays & Hashing + Two Pointers), FSRS, queue, Review screen with all 5 card types | You can do a real 10-card session; progress survives reload |
+| **M0: Scaffold** ✅ | Vite + React + TS + PWA plugin, app shell with tabs | `npm run dev` shows the shell on the iPhone over Wi-Fi |
+| **M1: Review loop** ✅ | Data model, 14 seed problems (Arrays & Hashing + Two Pointers), basic Library toggles, FSRS, queue, Review screen with all 5 card types | You can do a real 10-card session; progress survives reload |
 | **M2: Library and editing** | Library, problem detail, editor (overrides), add custom problem, Settings + export/import | You can choose your deck and fix any card |
 | **M3: Full NeetCode 150** | Remaining 140 problems, written in category batches **that you review** | All 18 categories present and reviewed |
 | **M4: Ship to phone** | Icons, manifest, offline service worker, deployed to GitHub Pages | Installed on the home screen, works in airplane mode |
