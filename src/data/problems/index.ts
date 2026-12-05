@@ -3,6 +3,7 @@ import { advancedGraphs } from "./advanced-graphs";
 import { arraysHashing } from "./arrays-hashing";
 import { backtracking } from "./backtracking";
 import { binarySearch } from "./binary-search";
+import { bitManipulation } from "./bit-manipulation";
 import { dp1d } from "./dp-1d";
 import { dp2d } from "./dp-2d";
 import { graphs } from "./graphs";
@@ -36,4 +37,5 @@ export const SEED_PROBLEMS: Problem[] = [
   ...greedy,
   ...intervals,
   ...mathGeometry,
+  ...bitManipulation,
 ];
