@@ -225,7 +225,8 @@ if digits:
     summary: "Place n queens on an n×n board so none attack each other; return every arrangement.",
     insight:
       "Place one queen per row. Track used columns and both diagonals in sets: r - c is constant on one diagonal and r + c on the other.",
-    skeleton: `cols, diag, anti = set(), set(), set()
+    skeleton: `out = []
+cols, diag, anti = set(), set(), set()
 board = [["."] * n for _ in range(n)]
 def go(r):
     if r == n:
