@@ -729,3 +729,41 @@ select.input {
 
 .secondary.compact { min-height: 44px; }
 .secondary:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- Settings ---------- */
+
+.row-action {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--accent);
+}
+
+.row-action.danger { color: var(--bad); }
+.status-ok { color: var(--good); }
+
+.stepper {
+  flex: none;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.stepper button {
+  width: 40px;
+  height: 36px;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.stepper button:disabled { color: var(--muted); opacity: 0.5; cursor: default; }
+
+.stepper-value {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 600;
+}

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { CardState } from "../data/types";
 import { dayKey, endOfStudyDay, previousDayKey } from "./day";
 import { gradeCard, formatInterval, newFsrsCard, previewIntervals, Rating } from "./scheduler";
-import { defaultState, loadState, parseState, saveState, serializeState, STORAGE_KEY } from "./storage";
+import { backupFilename, defaultState, loadState, parseState, saveState, serializeState, STORAGE_KEY } from "./storage";
 
 class MemoryStorage implements Storage {
   private data = new Map<string, string>();
@@ -36,6 +36,15 @@ describe("storage", () => {
 
   it("rejects foreign JSON", () => {
     expect(() => parseState('{"hello":1}')).toThrow();
+  });
+
+  it("rejects a backup whose fields have the wrong shape", () => {
+    expect(() => parseState('{"version":1,"active":"two-sum"}')).toThrow("damaged");
+    expect(() => parseState('{"version":1,"cards":[]}')).toThrow("damaged");
+  });
+
+  it("names backups by local date", () => {
+    expect(backupFilename(new Date(2026, 0, 5, 23, 0))).toBe("algodeck-backup-2026-01-05.json");
   });
 
   it("keeps a corrupt blob aside instead of discarding it", () => {

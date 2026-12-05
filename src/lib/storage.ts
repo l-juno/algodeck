@@ -38,6 +38,13 @@ export function parseState(json: string): AppState {
   if (!raw || typeof raw !== "object" || raw.version !== 1) {
     throw new Error("Not an AlgoDeck v1 backup");
   }
+  const shapeOk =
+    (raw.active === undefined || Array.isArray(raw.active)) &&
+    (raw.log === undefined || Array.isArray(raw.log)) &&
+    (raw.customProblems === undefined || Array.isArray(raw.customProblems)) &&
+    (raw.cards === undefined || (typeof raw.cards === "object" && raw.cards !== null && !Array.isArray(raw.cards))) &&
+    (raw.overrides === undefined || (typeof raw.overrides === "object" && raw.overrides !== null));
+  if (!shapeOk) throw new Error("This backup is damaged");
   const base = defaultState();
   const cards: AppState["cards"] = {};
   for (const [id, card] of Object.entries(raw.cards ?? {})) {
@@ -68,6 +75,13 @@ export function loadState(storage: Storage = localStorage): AppState {
 
 export function saveState(state: AppState, storage: Storage = localStorage): void {
   storage.setItem(STORAGE_KEY, serializeState(state));
+}
+
+/** e.g. "algodeck-backup-2026-12-05.json" (local date). */
+export function backupFilename(now: Date): string {
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  return `algodeck-backup-${now.getFullYear()}-${mm}-${dd}.json`;
 }
 
 /** Ask the browser not to evict our storage under pressure (best effort). */
