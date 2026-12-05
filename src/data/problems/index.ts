@@ -1,4 +1,5 @@
 import type { Problem } from "../types";
+import { advancedGraphs } from "./advanced-graphs";
 import { arraysHashing } from "./arrays-hashing";
 import { backtracking } from "./backtracking";
 import { binarySearch } from "./binary-search";
@@ -24,4 +25,5 @@ export const SEED_PROBLEMS: Problem[] = [
   ...backtracking,
   ...tries,
   ...graphs,
+  ...advancedGraphs,
 ];
