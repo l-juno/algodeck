@@ -1,6 +1,7 @@
 import type { Problem } from "../types";
 import { arraysHashing } from "./arrays-hashing";
 import { binarySearch } from "./binary-search";
+import { heap } from "./heap";
 import { linkedList } from "./linked-list";
 import { slidingWindow } from "./sliding-window";
 import { stack } from "./stack";
@@ -16,4 +17,5 @@ export const SEED_PROBLEMS: Problem[] = [
   ...binarySearch,
   ...linkedList,
   ...trees,
+  ...heap,
 ];
