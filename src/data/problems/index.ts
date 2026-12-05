@@ -3,6 +3,7 @@ import { advancedGraphs } from "./advanced-graphs";
 import { arraysHashing } from "./arrays-hashing";
 import { backtracking } from "./backtracking";
 import { binarySearch } from "./binary-search";
+import { dp1d } from "./dp-1d";
 import { graphs } from "./graphs";
 import { heap } from "./heap";
 import { linkedList } from "./linked-list";
@@ -26,4 +27,5 @@ export const SEED_PROBLEMS: Problem[] = [
   ...tries,
   ...graphs,
   ...advancedGraphs,
+  ...dp1d,
 ];
