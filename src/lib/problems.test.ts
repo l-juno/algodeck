@@ -25,8 +25,8 @@ const first = seed[0]!;
 
 const fullDraft = (over: Partial<ProblemDraft> = {}): ProblemDraft => ({
   ...emptyDraft(),
-  title: "Jump Game",
-  summary: "Can you reach the end?",
+  title: "Frog Jump",
+  summary: "Can the frog cross the river?",
   insight: "Track the furthest reachable index.",
   skeleton: "reach = 0\nfor i, n in enumerate(nums):",
   trap: "Stop if i > reach.",
@@ -57,26 +57,26 @@ describe("editing seed problems", () => {
 describe("custom problems", () => {
   it("are added with a unique slug, marked custom, and put in the deck", () => {
     let { state, id } = addCustomProblem(defaultState(), seed, fullDraft());
-    expect(id).toBe("jump-game");
+    expect(id).toBe("frog-jump");
     ({ state, id } = addCustomProblem(state, resolveProblems(state, seed), fullDraft()));
-    expect(id).toBe("jump-game-2");
+    expect(id).toBe("frog-jump-2");
     expect(state.customProblems.map((p) => p.custom)).toEqual([true, true]);
-    expect(state.active).toEqual(["jump-game", "jump-game-2"]);
-    expect(state.customProblems[0]!.url).toBe("https://leetcode.com/problems/jump-game/");
+    expect(state.active).toEqual(["frog-jump", "frog-jump-2"]);
+    expect(state.customProblems[0]!.url).toBe("https://leetcode.com/problems/frog-jump/");
   });
 
   it("are edited in place, keeping their id", () => {
     const added = addCustomProblem(defaultState(), seed, fullDraft());
-    const state = saveProblemEdit(added.state, seed, added.id, fullDraft({ title: "Jump Game I" }));
+    const state = saveProblemEdit(added.state, seed, added.id, fullDraft({ title: "Frog Jump I" }));
     expect(state.customProblems).toHaveLength(1);
-    expect(state.customProblems[0]).toMatchObject({ id: "jump-game", title: "Jump Game I", custom: true });
+    expect(state.customProblems[0]).toMatchObject({ id: "frog-jump", title: "Frog Jump I", custom: true });
     expect(state.overrides).toEqual({});
   });
 
   it("are deleted along with their cards", () => {
     const added = addCustomProblem(defaultState(), seed, fullDraft());
-    const graded = applyGrade(added.state, { id: "jump-game:pattern", problemId: "jump-game", type: "pattern" }, Rating.Good, now).state;
-    const state = deleteCustomProblem(graded, "jump-game");
+    const graded = applyGrade(added.state, { id: "frog-jump:pattern", problemId: "frog-jump", type: "pattern" }, Rating.Good, now).state;
+    const state = deleteCustomProblem(graded, "frog-jump");
     expect(state.customProblems).toEqual([]);
     expect(state.active).toEqual([]);
     expect(state.cards).toEqual({});
@@ -109,8 +109,8 @@ describe("progress resets", () => {
 
 describe("drafts", () => {
   it("normalizes whitespace and tabs", () => {
-    const d = normalizeDraft(fullDraft({ title: "  Jump Game ", skeleton: "\n\nfor x in y:\n\tpass   \n\n" }));
-    expect(d.title).toBe("Jump Game");
+    const d = normalizeDraft(fullDraft({ title: "  Frog Jump ", skeleton: "\n\nfor x in y:\n\tpass   \n\n" }));
+    expect(d.title).toBe("Frog Jump");
     expect(d.skeleton).toBe("for x in y:\n    pass");
   });
 
@@ -125,8 +125,8 @@ describe("drafts", () => {
   });
 
   it("fills a draft from pasted JSON", () => {
-    const d = draftFromJson('{"title":"Jump Game","lcNumber":55,"category":"Greedy","pattern":"Greedy"}', emptyDraft());
-    expect(d).toMatchObject({ title: "Jump Game", lcNumber: 55, category: "Greedy", pattern: "Greedy", difficulty: "Medium" });
+    const d = draftFromJson('{"title":"Frog Jump","lcNumber":55,"category":"Greedy","pattern":"Greedy"}', emptyDraft());
+    expect(d).toMatchObject({ title: "Frog Jump", lcNumber: 55, category: "Greedy", pattern: "Greedy", difficulty: "Medium" });
   });
 
   it("reports invalid JSON values instead of ignoring them", () => {
