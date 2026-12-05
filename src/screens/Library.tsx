@@ -3,7 +3,6 @@ import { CATEGORIES, type Category, type Difficulty, type Problem } from "../dat
 import { setActive } from "../lib/deck";
 import { update, useAppState, useProblems } from "../lib/store";
 
-const TOTAL_NEETCODE = 150;
 const FILTERS = ["All", "Easy", "Medium", "Hard", "In deck"] as const;
 type Filter = (typeof FILTERS)[number];
 
@@ -40,8 +39,8 @@ export default function Library({ onOpen, onAdd }: { onOpen: (id: string) => voi
         </button>
       </div>
       <p className="muted small">
-        Add problems you've already solved. {state.active.length} in your deck · {seedCount} of {TOTAL_NEETCODE}{" "}
-        NeetCode problems available so far.
+        Add problems you've already solved. {state.active.length} of {problems.length} in your deck
+        {problems.length > seedCount && ` (${problems.length - seedCount} your own)`}.
       </p>
 
       <input
