@@ -2,6 +2,7 @@ import type { Problem } from "../types";
 import { arraysHashing } from "./arrays-hashing";
 import { backtracking } from "./backtracking";
 import { binarySearch } from "./binary-search";
+import { graphs } from "./graphs";
 import { heap } from "./heap";
 import { linkedList } from "./linked-list";
 import { slidingWindow } from "./sliding-window";
@@ -22,4 +23,5 @@ export const SEED_PROBLEMS: Problem[] = [
   ...heap,
   ...backtracking,
   ...tries,
+  ...graphs,
 ];
