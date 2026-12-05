@@ -4,6 +4,7 @@ import { binarySearch } from "./binary-search";
 import { linkedList } from "./linked-list";
 import { slidingWindow } from "./sliding-window";
 import { stack } from "./stack";
+import { trees } from "./trees";
 import { twoPointers } from "./two-pointers";
 
 /** The NeetCode 150 seed deck, in roadmap order. */
@@ -14,4 +15,5 @@ export const SEED_PROBLEMS: Problem[] = [
   ...stack,
   ...binarySearch,
   ...linkedList,
+  ...trees,
 ];
