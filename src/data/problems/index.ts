@@ -10,6 +10,7 @@ import { greedy } from "./greedy";
 import { heap } from "./heap";
 import { intervals } from "./intervals";
 import { linkedList } from "./linked-list";
+import { mathGeometry } from "./math-geometry";
 import { slidingWindow } from "./sliding-window";
 import { stack } from "./stack";
 import { trees } from "./trees";
@@ -34,4 +35,5 @@ export const SEED_PROBLEMS: Problem[] = [
   ...dp2d,
   ...greedy,
   ...intervals,
+  ...mathGeometry,
 ];
