@@ -1,5 +1,6 @@
 import type { Problem } from "../types";
 import { arraysHashing } from "./arrays-hashing";
+import { backtracking } from "./backtracking";
 import { binarySearch } from "./binary-search";
 import { heap } from "./heap";
 import { linkedList } from "./linked-list";
@@ -18,4 +19,5 @@ export const SEED_PROBLEMS: Problem[] = [
   ...linkedList,
   ...trees,
   ...heap,
+  ...backtracking,
 ];
