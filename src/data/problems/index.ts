@@ -6,6 +6,7 @@ import { binarySearch } from "./binary-search";
 import { dp1d } from "./dp-1d";
 import { dp2d } from "./dp-2d";
 import { graphs } from "./graphs";
+import { greedy } from "./greedy";
 import { heap } from "./heap";
 import { linkedList } from "./linked-list";
 import { slidingWindow } from "./sliding-window";
@@ -30,4 +31,5 @@ export const SEED_PROBLEMS: Problem[] = [
   ...advancedGraphs,
   ...dp1d,
   ...dp2d,
+  ...greedy,
 ];
