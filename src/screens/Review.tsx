@@ -5,6 +5,7 @@ import { applyGrade, availableCards, buildSession, isDueWithinSession, type Queu
 import { endOfStudyDay } from "../lib/day";
 import { GRADES, newFsrsCard, previewIntervals, Rating, type Grade } from "../lib/scheduler";
 import { getState, update, useProblems } from "../lib/store";
+import ProblemEditor from "./ProblemEditor";
 
 const PROMPTS: Record<CardType, string> = {
   pattern: "Which pattern solves this?",
@@ -35,6 +36,7 @@ export default function Review({ initialQueue, onExit }: Props) {
   const [revealed, setRevealed] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [results, setResults] = useState<{ id: string; grade: Grade }[]>([]);
+  const [editing, setEditing] = useState(false);
 
   const item = queue[pos];
   const problem = item && problems.find((p) => p.id === item.problemId);
@@ -71,7 +73,8 @@ export default function Review({ initialQueue, onExit }: Props) {
   // Keyboard shortcuts (handy on a laptop): space/enter reveals, 1–4 grade.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (!item) return;
+      if (!item || editing) return;
+      if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select")) return;
       if (!showBack && !isMultipleChoice(item.type) && (e.key === " " || e.key === "Enter")) {
         e.preventDefault();
         setRevealed(true);
@@ -98,6 +101,18 @@ export default function Review({ initialQueue, onExit }: Props) {
     return <SessionSummary results={results} onExit={onExit} onMore={keepGoing} />;
   }
 
+  if (editing) {
+    // Fix a card the moment you notice it's wrong, then carry on where you were.
+    return (
+      <ProblemEditor
+        id={problem.id}
+        backLabel="Back to review"
+        onCancel={() => setEditing(false)}
+        onSaved={() => setEditing(false)}
+      />
+    );
+  }
+
   const remaining = queue.length - pos;
 
   return (
@@ -110,6 +125,11 @@ export default function Review({ initialQueue, onExit }: Props) {
           <div className="progress-bar" style={{ width: `${(pos / queue.length) * 100}%` }} />
         </div>
         <span className="muted small tabular">{remaining}</span>
+        {showBack && (
+          <button className="link" onClick={() => setEditing(true)}>
+            Edit
+          </button>
+        )}
       </header>
 
       <div className="review-body">
