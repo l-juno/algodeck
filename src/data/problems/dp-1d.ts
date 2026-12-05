@@ -137,7 +137,7 @@ return count`,
     summary: "Digits map to letters (1 → A … 26 → Z). Count the ways to decode a digit string.",
     insight:
       "ways(i) = ways(i - 1) if digit i is 1–9, plus ways(i - 2) if the two digits ending at i form 10–26.",
-    skeleton: `prev2, prev1 = 1, 1  # ways for "" and first char handled below
+    skeleton: `prev2, prev1 = 1, 1  # ways to decode "" and s[0]
 if s[0] == "0":
     return 0
 for i in range(1, len(s)):
