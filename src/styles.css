@@ -71,12 +71,52 @@ h1 {
   height: 100%;
 }
 
-.screen {
+.stage {
   flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+/* The tab screen and any page pushed over it fill the stage; the tab screen stays
+   mounted underneath so its scroll position survives. */
+.screen,
+.overlay {
+  position: absolute;
+  inset: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: calc(env(safe-area-inset-top) + 12px) max(16px, env(safe-area-inset-right))
     16px max(16px, env(safe-area-inset-left));
+}
+
+.overlay {
+  background: var(--bg);
+  z-index: 1;
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 32px max(16px, env(safe-area-inset-left));
+  animation: slide-in 0.2s ease-out;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.screen > section,
+.overlay > section,
+.overlay-top {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.overlay-top {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  background: var(--bg);
+  z-index: 1;
 }
 
 .screen > section {
@@ -472,3 +512,123 @@ h1 {
 .grade.g2 { background: #b7791f; }
 .grade.g3 { background: var(--good); }
 .grade.g4 { background: var(--accent); }
+
+/* ---------- Library ---------- */
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.search {
+  width: 100%;
+  min-height: 40px;
+  margin: 8px 0 10px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* 16px+ stops iOS from zooming on focus */
+}
+
+.segmented {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--border);
+}
+
+.segmented button {
+  flex: 1;
+  min-height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.segmented button.on {
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.row-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  align-self: stretch;
+  justify-content: center;
+}
+
+a.row {
+  color: inherit;
+  text-decoration: none;
+}
+
+.accent { color: var(--accent); }
+.right { text-align: right; }
+.empty { margin-top: 40px; }
+.link.danger { color: var(--bad); }
+
+/* ---------- Problem detail ---------- */
+
+.detail-title {
+  margin: 4px 0 6px;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.detail-meta {
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.note {
+  margin-top: 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 4px 16px;
+}
+
+.note-field {
+  padding: 12px 0;
+}
+
+.note-field + .note-field {
+  border-top: 1px solid var(--border);
+}
+
+.note-field h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.code {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 0;
+}

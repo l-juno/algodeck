@@ -4,12 +4,17 @@ import type { QueueItem } from "./lib/deck";
 import { requestPersistentStorage } from "./lib/storage";
 import Home from "./screens/Home";
 import Library from "./screens/Library";
+import ProblemDetail from "./screens/ProblemDetail";
 import Review from "./screens/Review";
 import Settings from "./screens/Settings";
+
+/** Pages pushed on top of the tabs, innermost last. */
+export type Page = { kind: "problem"; id: string };
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("home");
   const [session, setSession] = useState<QueueItem[] | null>(null);
+  const [pages, setPages] = useState<Page[]>([]);
 
   useEffect(requestPersistentStorage, []);
 
@@ -17,14 +22,27 @@ export default function App() {
     return <Review initialQueue={session} onExit={() => setSession(null)} />;
   }
 
+  const push = (p: Page) => setPages((ps) => [...ps, p]);
+  const pop = () => setPages((ps) => ps.slice(0, -1));
+  const top = pages.at(-1);
+
   return (
     <div className="app">
-      <main className="screen">
-        {tab === "home" && <Home onStart={setSession} />}
-        {tab === "library" && <Library />}
-        {tab === "settings" && <Settings />}
-      </main>
-      <TabBar current={tab} onChange={setTab} />
+      <div className="stage">
+        <main className="screen" aria-hidden={top !== undefined}>
+          {tab === "home" && <Home onStart={setSession} />}
+          {tab === "library" && <Library onOpen={(id) => push({ kind: "problem", id })} onAdd={() => {}} />}
+          {tab === "settings" && <Settings />}
+        </main>
+        {top?.kind === "problem" && <ProblemDetail key={top.id} id={top.id} onBack={pop} onEdit={() => {}} />}
+      </div>
+      <TabBar
+        current={tab}
+        onChange={(t) => {
+          setPages([]);
+          setTab(t);
+        }}
+      />
     </div>
   );
 }
