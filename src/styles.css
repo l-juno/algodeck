@@ -38,6 +38,17 @@ body,
   margin: 0;
 }
 
+/* Installed iOS app: with a translucent status bar, iOS makes 100% shorter than the
+   screen by the status bar's height, leaving a strip of page background under the
+   tab bar. There's no browser UI in this mode, so 100vh is exactly the screen. */
+@media (display-mode: standalone) {
+  html,
+  body,
+  #root {
+    height: 100vh;
+  }
+}
+
 body {
   background: var(--bg);
   color: var(--text);
