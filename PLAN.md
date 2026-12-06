@@ -2,7 +2,7 @@
 
 A spaced-repetition app for the iPhone that keeps your memory of NeetCode 150 solutions fresh, so that when you sit down to code a problem you know where to start.
 
-Status: **M3 drafted:** all 150 problems are in the app, waiting for your review (category by category). Next: M4 (ship to phone).
+Status: **M3 drafted:** all 150 problems are in the app, waiting for your review (category by category). **M4 deployed** to https://l-juno.github.io/algodeck/ (auto-deploys on push to main); waiting for the iPhone install + airplane-mode check.
 
 ---
 
